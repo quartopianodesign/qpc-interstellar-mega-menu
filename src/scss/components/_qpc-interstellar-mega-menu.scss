@@ -1,0 +1,391 @@
+// il menu: logo a sinistra, voci al centro, CTA a destra; sotto le voci un solo
+// pannello che cambia forma (posizione, larghezza e altezza le scrive il JS)
+$radius: 12px;
+$muted: rgb(255 255 255 / .62);
+
+.qpc-interstellar-mega-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem clamp(1rem, 4vw, 3rem);
+
+  &__logo {
+    justify-self: start;
+    color: #fff;
+
+    .logo-qpc {
+      display: block;
+      width: 72px;
+      height: auto;
+    }
+  }
+
+  // la nav non è posizionata: il pannello si misura sull'header, a tutta larghezza
+  &__nav { justify-self: center; }
+
+  &__list {
+    display: flex;
+    gap: .25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__trigger,
+  &__link,
+  &__burger {
+    display: inline-flex;
+    align-items: center;
+    gap: .4em;
+    padding: .5rem .75rem;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-size: .9375rem;
+    text-decoration: none;
+    opacity: .8;
+    cursor: pointer;
+    transition: opacity .3s;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-expanded="true"] { opacity: 1; }
+
+    svg {
+      width: .6em;
+      height: .6em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      transition: transform .3s;
+    }
+
+    &[aria-expanded="true"] svg { transform: rotate(180deg); }
+  }
+
+  // a menu aperto le altre voci si fanno indietro
+  &.is-open &__trigger:not([aria-expanded="true"]),
+  &.is-open &__link { opacity: .55; }
+
+  &__burger { display: none; }
+
+  &__actions {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+
+    .qpc-info__toggle {
+      position: static;
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+  }
+
+  &__cta {
+    padding: .55rem 1.1rem;
+    border-radius: 999px;
+    background: #fff;
+    color: #0b0f1a;
+    font-size: .875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background .3s;
+
+    &:hover { background: #d9def0; }
+  }
+
+  // --- il pannello ---
+
+  &__panel {
+    position: absolute;
+    top: calc(100% - .75rem);
+    left: 0;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / .1);
+    border-radius: 18px;
+    background: rgb(12 16 28 / .55);
+    -webkit-backdrop-filter: blur(28px) saturate(1.5);
+    backdrop-filter: blur(28px) saturate(1.5);
+    box-shadow: 0 30px 80px rgb(0 0 0 / .45);
+    visibility: hidden; // fino al JS: niente pannello vuoto al caricamento
+  }
+
+  // le viste sono tutte una sopra l'altra: il pannello prende le misure di quella aperta
+  &__view {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max-content;
+    max-width: min(44rem, 100vw - 2rem);
+    padding: .75rem;
+    visibility: hidden;
+  }
+
+  &__glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: $radius;
+    background: rgb(255 255 255 / .08);
+    pointer-events: none;
+  }
+
+  &__back {
+    display: none;
+    margin-bottom: .25rem;
+    padding: .5rem .85rem;
+    border: 0;
+    background: none;
+    color: $muted;
+    font: inherit;
+    font-size: .8125rem;
+    text-align: left;
+    cursor: pointer;
+    transition: color .3s;
+
+    &::before { content: '← '; }
+    &:hover,
+    &:focus-visible { color: #fff; }
+  }
+
+  .has-back > &__back { display: block; }
+
+  &__rows {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: grid;
+    gap: .15rem;
+    width: 100%;
+    padding: .65rem .85rem;
+    border: 0;
+    border-radius: $radius;
+    background: none;
+    color: #fff;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+
+    strong {
+      font-size: .9375rem;
+      font-weight: 500;
+    }
+
+    span {
+      color: $muted;
+      font-size: .8125rem;
+      line-height: 1.35;
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgb(255 255 255 / .5);
+      outline-offset: -2px;
+    }
+
+    // con la costellazione accanto
+    &:has(svg) {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      column-gap: .85rem;
+    }
+  }
+
+  // le voci che portano a un livello sotto
+  &__forward strong::after {
+    content: '→';
+    display: inline-block;
+    margin-left: .5em;
+    transition: transform .3s;
+  }
+
+  &__forward:hover strong::after { transform: translateX(3px); }
+
+  &__note {
+    max-width: 22rem;
+    margin: .5rem .85rem .35rem;
+    color: rgb(255 255 255 / .5);
+    font-size: .75rem;
+    line-height: 1.4;
+  }
+
+  // --- i tipi di vista ---
+
+  // lista con anteprima
+  &__view--preview {
+    display: grid;
+    grid-template-columns: 15rem 17rem;
+    gap: .75rem;
+
+    .qpc-interstellar-mega-menu__rows { align-content: start; }
+  }
+
+  &__preview {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: $radius;
+    background: #000;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  // elenco su due colonne
+  &__view--columns .qpc-interstellar-mega-menu__rows {
+    grid-template-columns: repeat(2, 11rem);
+  }
+
+  // card con immagine
+  &__view--cards {
+    display: grid;
+    grid-template-columns: repeat(3, 11.5rem);
+    gap: .5rem;
+  }
+
+  &__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: .2rem;
+    aspect-ratio: 4 / 5;
+    padding: .9rem;
+    overflow: hidden;
+    isolation: isolate; // foto e sfumatura con z-index negativo restano dentro la card
+    border-radius: $radius;
+    color: #fff;
+    text-decoration: none;
+
+    img {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    // il testo sta sulla foto: in basso più scuro (::after, per stare sopra la foto)
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(transparent 30%, rgb(0 0 0 / .55) 60%, rgb(0 0 0 / .9));
+    }
+
+    strong,
+    span { text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
+
+    strong {
+      font-size: .9375rem;
+      font-weight: 500;
+    }
+
+    span {
+      color: rgb(255 255 255 / .72);
+      font-size: .75rem;
+      line-height: 1.35;
+    }
+
+    &:hover img { transform: scale(1.06); }
+
+    &:focus-visible {
+      outline: 2px solid rgb(255 255 255 / .6);
+      outline-offset: -2px;
+    }
+  }
+
+  // le costellazioni: le linee si ridisegnano quando si punta la voce
+  &__sky {
+    width: 2.25rem;
+    height: 2.25rem;
+
+    path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: .8;
+      stroke-dasharray: 1;
+      opacity: .4;
+      transition: opacity .3s;
+    }
+
+    circle { fill: currentColor; }
+  }
+
+  &__item:hover &__sky path,
+  &__item:focus-visible &__sky path {
+    opacity: .9;
+    animation: qpc-interstellar-mega-menu-draw .8s cubic-bezier(.4, 0, .2, 1);
+  }
+
+  // la prima vista su mobile, costruita dal JS con le voci in alto
+  &__item--cta {
+    display: block;
+    margin-top: .5rem;
+    background: #fff;
+    color: #0b0f1a;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  // --- mobile: le voci entrano nel pannello, aperto dal bottone Menu ---
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr auto auto;
+
+    &__list,
+    &__cta { display: none; }
+
+    &__burger { display: inline-flex; }
+
+    &__view {
+      width: calc(100vw - 2rem);
+      max-width: none;
+    }
+
+    &__view--preview { grid-template-columns: 1fr; }
+    &__preview { display: none; }
+
+    &__view--columns .qpc-interstellar-mega-menu__rows { grid-template-columns: repeat(2, 1fr); }
+
+    &__view--cards { grid-template-columns: 1fr; }
+
+    &__card {
+      aspect-ratio: auto;
+      min-height: 7.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__card img { transition: none; }
+    &__card:hover img { transform: none; }
+    &__item:hover &__sky path,
+    &__item:focus-visible &__sky path { animation: none; }
+  }
+}
+
+@keyframes qpc-interstellar-mega-menu-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
