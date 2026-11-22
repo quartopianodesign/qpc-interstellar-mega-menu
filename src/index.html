@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QPC Interstellar Mega Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <main class="qpc-stage">
+    <img class="qpc-stage__bg" src="img/via-lattea.webp" alt="La Via Lattea sopra il bagliore dell'atmosfera terrestre, fotografata dalla Stazione Spaziale Internazionale">
+    <p class="qpc-stage__hint">( qui sotto c'è solo spazio )</p>
+  </main>
+
+  <header class="qpc-interstellar-mega-menu">
+    <a class="qpc-interstellar-mega-menu__logo" href="#" aria-label="Quarto Piano Comunicazione"><svg class="logo-qpc" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94.4 40.4"><g transform="translate(-164.634 112.995)"><g transform="translate(-311.148 -408.857)"><path d="M510.7,336.3h-1.5v-40.4h27.6v29h-1.5v-27.5h-24.6V336.3z"/><path d="M503.4,336.3h-1.5v-38.9h-24.6v27.5h-1.5v-29h27.6V336.3z"/></g><g transform="translate(-311.148 -408.857)"><path d="M570.2,325.7h-26.8v-29.8h26.8v1.5h-25.3v26.8h25.3V325.7z"/></g></g></svg></a>
+
+    <nav class="qpc-interstellar-mega-menu__nav" aria-label="Principale">
+      <button class="qpc-interstellar-mega-menu__burger" type="button" aria-expanded="false">Menu</button>
+
+      <ul class="qpc-interstellar-mega-menu__list">
+        <li><button class="qpc-interstellar-mega-menu__trigger" type="button" aria-expanded="false" aria-controls="esplora">Esplora <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button></li>
+        <li><button class="qpc-interstellar-mega-menu__trigger" type="button" aria-expanded="false" aria-controls="missioni">Missioni <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button></li>
+        <li><button class="qpc-interstellar-mega-menu__trigger" type="button" aria-expanded="false" aria-controls="costellazioni">Costellazioni <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button></li>
+        <li><a class="qpc-interstellar-mega-menu__link" href="#">Chi siamo</a></li>
+      </ul>
+
+      <div class="qpc-interstellar-mega-menu__panel">
+
+        <!-- lista con anteprima: l'immagine cambia con la voce puntata -->
+        <div class="qpc-interstellar-mega-menu__view qpc-interstellar-mega-menu__view--preview" id="esplora">
+          <ul class="qpc-interstellar-mega-menu__rows">
+            <li><a class="qpc-interstellar-mega-menu__item" href="#" data-preview="marte"><strong>Marte</strong><span>Deserti, canyon e nessun vicino rumoroso.</span></a></li>
+            <li><a class="qpc-interstellar-mega-menu__item" href="#" data-preview="giove"><strong>Giove</strong><span>Il più grande del sistema solare. Tempeste incluse.</span></a></li>
+            <li><a class="qpc-interstellar-mega-menu__item" href="#" data-preview="saturno"><strong>Saturno</strong><span>Anelli di ghiaccio e un equinozio ogni quindici anni.</span></a></li>
+            <li><a class="qpc-interstellar-mega-menu__item" href="#" data-preview="nettuno"><strong>Nettuno</strong><span>Venti a 2000 km/h: portate una giacca.</span></a></li>
+            <li><button class="qpc-interstellar-mega-menu__item qpc-interstellar-mega-menu__forward" type="button" aria-controls="sistema-solare"><strong>Tutto il sistema solare</strong></button></li>
+          </ul>
+          <figure class="qpc-interstellar-mega-menu__preview">
+            <img data-preview-img="marte" src="img/marte.webp" alt="Marte" width="640" height="640">
+            <img data-preview-img="giove" src="img/giove.webp" alt="Giove" width="640" height="640" loading="lazy">
+            <img data-preview-img="saturno" src="img/saturno.webp" alt="Saturno" width="640" height="595" loading="lazy">
+            <img data-preview-img="nettuno" src="img/nettuno.webp" alt="Nettuno" width="640" height="640" loading="lazy">
+          </figure>
+        </div>
+
+        <!-- secondo livello -->
+        <div class="qpc-interstellar-mega-menu__view qpc-interstellar-mega-menu__view--columns" id="sistema-solare">
+          <ul class="qpc-interstellar-mega-menu__rows">
+            <li><a class="qpc-interstellar-mega-menu__item" href="#"><strong>Mercurio</strong></a></li>
+            <li><a class="qpc-interstellar-mega-menu__item" href="#"><strong>Venere</strong></a></li>
+            <li><a class="qpc-interstellar-mega-menu__item" href="#"><strong>Terra</strong></a></li>
+            <li><a class="qpc-interstellar-mega-menu__item" href="#"><strong>Marte</strong></a></li>
+            <li><button class="qpc-interstellar-mega-menu__item qpc-interstellar-mega-menu__forward" type="button" aria-controls="lune-di-giove"><strong>Giove</strong></button></li>
+            <li><a class="qpc-interstellar-mega-menu__item" href="#"><strong>Saturno</strong></a></li>
+            <li><a class="qpc-interstellar-mega-menu__item" href="#"><strong>Urano</strong></a></li>
+            <li><a class="qpc-interstellar-mega-menu__item" href="#"><strong>Nettuno</strong></a></li>
+          </ul>
+          <p class="qpc-interstellar-mega-menu__note">Plutone non c'è: dal 2006 è un pianeta nano. Ci manca.</p>
+        </div>
+
+        <!-- terzo livello -->
+        <div class="qpc-interstellar-mega-menu__view" id="lune-di-giove">
+          <ul class="qpc-interstellar-mega-menu__rows">
+            <li><a class="qpc-interstellar-mega-menu__item" href="#"><strong>Io</strong><span>Più di 400 vulcani attivi. Portate la crema solare.</span></a></li>
+            <li><a class="qpc-interstellar-mega-menu__item" href="#"><strong>Europa</strong><span>Un oceano sotto il ghiaccio. Il bagno è sconsigliato.</span></a></li>
+            <li><a class="qpc-interstellar-mega-menu__item" href="#"><strong>Ganimede</strong><span>La luna più grande del sistema solare: batte Mercurio.</span></a></li>
+            <li><a class="qpc-interstellar-mega-menu__item" href="#"><strong>Callisto</strong><span>Crateri ovunque. Niente parcheggio.</span></a></li>
+          </ul>
+        </div>
+
+        <!-- card con immagine -->
+        <div class="qpc-interstellar-mega-menu__view qpc-interstellar-mega-menu__view--cards" id="missioni">
+          <a class="qpc-interstellar-mega-menu__card" href="#">
+            <img src="img/passeggiata-spaziale.webp" alt="Bruce McCandless nella prima passeggiata spaziale senza cavo, 1984" width="400" height="480" loading="lazy">
+            <strong>Passeggiata spaziale</strong>
+            <span>Senza cavo, come McCandless nel 1984.</span>
+          </a>
+          <a class="qpc-interstellar-mega-menu__card" href="#">
+            <img src="img/weekend-lunare.webp" alt="La Terra che tramonta dietro la Luna, vista dalla capsula Orion di Artemis II" width="400" height="480" loading="lazy">
+            <strong>Weekend lunare</strong>
+            <span>La Terra che tramonta, vista dalla Orion.</span>
+          </a>
+          <a class="qpc-interstellar-mega-menu__card" href="#">
+            <img src="img/gita-su-marte.webp" alt="Rocce e colline del cratere Gale su Marte, fotografate da Curiosity" width="320" height="384" loading="lazy">
+            <strong>Gita su Marte</strong>
+            <span>Paesaggi da western. Il ritorno è in fase di studio.</span>
+          </a>
+        </div>
+
+        <!-- lista semplice -->
+        <div class="qpc-interstellar-mega-menu__view" id="costellazioni">
+          <ul class="qpc-interstellar-mega-menu__rows">
+            <li><a class="qpc-interstellar-mega-menu__item" href="#"><svg class="qpc-interstellar-mega-menu__sky" viewBox="0 0 40 40" aria-hidden="true"><path d="M11.7 8.1L19.9 4L24 9.9M11.7 8.1L17.6 23.4L14.7 36M24 9.9L21.2 20.7L28.3 33.6M21.2 20.7L19.4 22.2L17.6 23.4M11.7 8.1L24 9.9" pathLength="1"/><circle cx="19.9" cy="4" r="1.4"/><circle cx="11.7" cy="8.1" r="1.4"/><circle cx="24" cy="9.9" r="1.4"/><circle cx="21.2" cy="20.7" r="1.4"/><circle cx="19.4" cy="22.2" r="1.4"/><circle cx="17.6" cy="23.4" r="1.4"/><circle cx="14.7" cy="36" r="1.4"/><circle cx="28.3" cy="33.6" r="1.4"/></svg><strong>Orione</strong></a></li>
+            <li><a class="qpc-interstellar-mega-menu__item" href="#"><svg class="qpc-interstellar-mega-menu__sky" viewBox="0 0 40 40" aria-hidden="true"><path d="M36 22.3L26.5 28.7L21.5 18.5L12.7 19.7L4 11.3" pathLength="1"/><circle cx="36" cy="22.3" r="1.4"/><circle cx="26.5" cy="28.7" r="1.4"/><circle cx="21.5" cy="18.5" r="1.4"/><circle cx="12.7" cy="19.7" r="1.4"/><circle cx="4" cy="11.3" r="1.4"/></svg><strong>Cassiopea</strong></a></li>
+            <li><a class="qpc-interstellar-mega-menu__item" href="#"><svg class="qpc-interstellar-mega-menu__sky" viewBox="0 0 40 40" aria-hidden="true"><path d="M35.6 11.5L36 18.8L26 22.5L21.8 17.9L35.6 11.5M21.8 17.9L14.3 19.4L8.6 20.8L4 28.5" pathLength="1"/><circle cx="35.6" cy="11.5" r="1.4"/><circle cx="36" cy="18.8" r="1.4"/><circle cx="26" cy="22.5" r="1.4"/><circle cx="21.8" cy="17.9" r="1.4"/><circle cx="14.3" cy="19.4" r="1.4"/><circle cx="8.6" cy="20.8" r="1.4"/><circle cx="4" cy="28.5" r="1.4"/></svg><strong>Orsa Maggiore</strong></a></li>
+            <li><a class="qpc-interstellar-mega-menu__item" href="#"><svg class="qpc-interstellar-mega-menu__sky" viewBox="0 0 40 40" aria-hidden="true"><path d="M33.6 4L35.1 7.8L35.5 12.6M35.1 7.8L29.1 11.9L26.8 13L24.9 15.5L20.9 23.8L20.4 28.9L19.6 34.8L14.6 36L7.4 35.7L4.5 31.8L5.9 30.3L8.5 27.6" pathLength="1"/><circle cx="33.6" cy="4" r="1.4"/><circle cx="35.1" cy="7.8" r="1.4"/><circle cx="35.5" cy="12.6" r="1.4"/><circle cx="29.1" cy="11.9" r="1.4"/><circle cx="26.8" cy="13" r="1.4"/><circle cx="24.9" cy="15.5" r="1.4"/><circle cx="20.9" cy="23.8" r="1.4"/><circle cx="20.4" cy="28.9" r="1.4"/><circle cx="19.6" cy="34.8" r="1.4"/><circle cx="14.6" cy="36" r="1.4"/><circle cx="7.4" cy="35.7" r="1.4"/><circle cx="4.5" cy="31.8" r="1.4"/><circle cx="5.9" cy="30.3" r="1.4"/><circle cx="8.5" cy="27.6" r="1.4"/></svg><strong>Scorpione</strong></a></li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+
+    <div class="qpc-interstellar-mega-menu__actions">
+      <a class="qpc-interstellar-mega-menu__cta" href="#">Prenota il lancio</a>
+      <div class="qpc-info">
+        <button class="qpc-info__toggle" type="button" aria-label="Informazioni" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10.75" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10.75 6h2.5v2.5h-2.5zM10.75 10h2.5v8h-2.5z" fill="currentColor"/>
+          </svg>
+        </button>
+        <dialog class="qpc-info__modal" aria-label="Informazioni">
+          <svg class="qpc-info__git" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg>
+          <a class="qpc-info__link" href="https://github.com/quartopianodesign/qpc-interstellar-mega-menu" target="_blank" rel="noopener">Scarica la risorsa su GitHub</a>
+          <form method="dialog"><button class="qpc-info__close" aria-label="Chiudi">×</button></form>
+        </dialog>
+      </div>
+    </div>
+  </header>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      QPC.interstellarMegaMenu({
+        duration: 0.5,        // durata del cambio di forma, in secondi
+        ease: 'power3.out',   // curva GSAP
+        closeDelay: 0.2       // attesa prima di chiudere quando il mouse esce, in secondi
+      });
+    });
+  </script>
+
+</body>
+</html>
