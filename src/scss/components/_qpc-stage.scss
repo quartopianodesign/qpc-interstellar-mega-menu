@@ -9,6 +9,11 @@
     object-fit: cover;
   }
 
+  // la foto aspetta il JS, che la fa entrare in dissolvenza (stage.js); senza script si vede subito
+  @media (scripting: enabled) {
+    &:not(.is-ready) &__bg { visibility: hidden; }
+  }
+
   // in alto più scuro, perché le voci del menu si leggano su ogni foto
   &::after {
     content: '';

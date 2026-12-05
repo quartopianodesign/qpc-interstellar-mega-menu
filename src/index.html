@@ -11,15 +11,14 @@
 <body>
 
   <main class="qpc-stage">
-    <img class="qpc-stage__bg" src="img/via-lattea.webp" alt="La Via Lattea sopra il bagliore dell'atmosfera terrestre, fotografata dalla Stazione Spaziale Internazionale">
-    <p class="qpc-stage__hint">( qui sotto c'è solo spazio )</p>
+    <img class="qpc-stage__bg" src="img/black-hole.jpg" alt="La Via Lattea sopra il bagliore dell'atmosfera terrestre, fotografata dalla Stazione Spaziale Internazionale">
   </main>
 
   <header class="qpc-interstellar-mega-menu">
     <a class="qpc-interstellar-mega-menu__logo" href="#" aria-label="Quarto Piano Comunicazione"><svg class="logo-qpc" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94.4 40.4"><g transform="translate(-164.634 112.995)"><g transform="translate(-311.148 -408.857)"><path d="M510.7,336.3h-1.5v-40.4h27.6v29h-1.5v-27.5h-24.6V336.3z"/><path d="M503.4,336.3h-1.5v-38.9h-24.6v27.5h-1.5v-29h27.6V336.3z"/></g><g transform="translate(-311.148 -408.857)"><path d="M570.2,325.7h-26.8v-29.8h26.8v1.5h-25.3v26.8h25.3V325.7z"/></g></g></svg></a>
 
     <nav class="qpc-interstellar-mega-menu__nav" aria-label="Principale">
-      <button class="qpc-interstellar-mega-menu__burger" type="button" aria-expanded="false">Menu</button>
+      <button class="qpc-interstellar-mega-menu__burger" type="button" aria-expanded="false" aria-label="Menu"><span class="qpc-interstellar-mega-menu__burger-icon" aria-hidden="true"></span></button>
 
       <ul class="qpc-interstellar-mega-menu__list">
         <li><button class="qpc-interstellar-mega-menu__trigger" type="button" aria-expanded="false" aria-controls="esplora">Esplora <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button></li>
@@ -105,7 +104,6 @@
     </nav>
 
     <div class="qpc-interstellar-mega-menu__actions">
-      <a class="qpc-interstellar-mega-menu__cta" href="#">Prenota il lancio</a>
       <div class="qpc-info">
         <button class="qpc-info__toggle" type="button" aria-label="Informazioni" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -127,7 +125,10 @@
       QPC.interstellarMegaMenu({
         duration: 0.5,        // durata del cambio di forma, in secondi
         ease: 'power3.out',   // curva GSAP
-        closeDelay: 0.2       // attesa prima di chiudere quando il mouse esce, in secondi
+        closeDelay: 0.2,      // attesa prima di chiudere quando il mouse esce, in secondi
+        intro: true,          // all'avvio logo, voci e azioni entrano in serie (false = subito visibili)
+        introDelay: 0.6,      // attesa prima dell'intro, in secondi: prima entra lo sfondo
+        introStagger: 0.12    // distanza fra un elemento e il successivo, in secondi
       });
     });
   </script>

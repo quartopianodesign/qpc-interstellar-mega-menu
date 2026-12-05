@@ -15,6 +15,12 @@ $muted: rgb(255 255 255 / .62);
   gap: 1rem;
   padding: 1.5rem clamp(1rem, 4vw, 3rem);
 
+  // prima che il JS lo monti l'header resta nascosto: l'intro parte dal vuoto, senza
+  // un lampo del menu già pronto. Solo con gli script attivi: senza, si vede subito
+  @media (scripting: enabled) {
+    &:not(.is-ready) > * { visibility: hidden; }
+  }
+
   &__logo {
     justify-self: start;
     color: #fff;
@@ -48,7 +54,7 @@ $muted: rgb(255 255 255 / .62);
     background: none;
     color: #fff;
     font: inherit;
-    font-size: .9375rem;
+    font-size: 20px;
     text-decoration: none;
     opacity: .8;
     cursor: pointer;
@@ -74,7 +80,56 @@ $muted: rgb(255 255 255 / .62);
   &.is-open &__trigger:not([aria-expanded="true"]),
   &.is-open &__link { opacity: .55; }
 
-  &__burger { display: none; }
+  // misure fisse: le stanghette esterne sono assolute e non danno altezza al bottone,
+  // che senza resterebbe alto quanto quella centrale. 48×44 px: un'area di tocco comoda
+  &__burger {
+    display: none;
+    justify-content: center;
+    width: 3rem;
+    height: 2.75rem;
+    padding: 0;
+  }
+
+  // l'hamburger: la stanghetta centrale è lo <span>, le altre due i suoi ::before e
+  // ::after. Aprendo, le due esterne si chiudono al centro e poi ruotano a X, mentre
+  // la centrale sparisce; chiudendo, l'inverso. Lo stato lo dà aria-expanded, che il
+  // JS aggiorna già: l'icona non ha JS suo. Le transition stanno sullo stato di arrivo,
+  // per questo l'ordine dei passi è scritto due volte
+  &__burger-icon {
+    position: relative;
+    width: 24px;
+    height: 1.5px;
+    background: currentColor;
+    transition: background-color 0s .25s; // chiudendo: la centrale torna quando la X si è riaperta
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: currentColor;
+      transition: rotate .25s ease, translate .2s .25s ease;
+    }
+
+    &::before { translate: 0 -7px; }
+    &::after { translate: 0 7px; }
+  }
+
+  &__burger[aria-expanded="true"] &__burger-icon {
+    background-color: transparent;
+    transition: background-color .1s;
+
+    &::before,
+    &::after {
+      translate: 0 0;
+      transition: translate .2s ease, rotate .25s .2s ease;
+    }
+
+    &::before { rotate: 45deg; }
+    &::after { rotate: -45deg; }
+  }
 
   &__actions {
     justify-self: end;
@@ -378,6 +433,9 @@ $muted: rgb(255 255 255 / .62);
   }
 
   @media (prefers-reduced-motion: reduce) {
+    &__burger-icon,
+    &__burger-icon::before,
+    &__burger-icon::after { transition: none !important; } // vince sullo stato aperto, più specifico
     &__card img { transition: none; }
     &__card:hover img { transform: none; }
     &__item:hover &__sky path,

@@ -7,13 +7,14 @@ L'obiettivo è un mega menu accattivante, moderno e scalabile: tutto il menu si 
 - **Più livelli**: una voce può aprire un livello sotto (qui Esplora → Sistema solare → Lune di Giove), con "Indietro" aggiunto dal JS
 - **Tre tipi di contenuto**: lista con anteprima che cambia all'hover, card con immagine, lista semplice
 - **Mouse, tocco e tastiera**: hover con un piccolo ritardo in chiusura, clic, Invio, Esc; su mobile le voci entrano nel pannello
+- **Intro**: all'apertura della pagina logo, voci e azioni entrano uno dopo l'altro, in dissolvenza (GSAP); nella demo prima di loro entra lo sfondo
 
 ## Uso
 
 ```html
 <header class="qpc-interstellar-mega-menu">
   <nav class="qpc-interstellar-mega-menu__nav">
-    <button class="qpc-interstellar-mega-menu__burger" type="button" aria-expanded="false">Menu</button>
+    <button class="qpc-interstellar-mega-menu__burger" type="button" aria-expanded="false" aria-label="Menu"><span class="qpc-interstellar-mega-menu__burger-icon" aria-hidden="true"></span></button>
     <ul class="qpc-interstellar-mega-menu__list">
       <li><button class="qpc-interstellar-mega-menu__trigger" type="button" aria-expanded="false" aria-controls="esplora">Esplora</button></li>
       <li><a class="qpc-interstellar-mega-menu__link" href="#">Chi siamo</a></li>
@@ -36,7 +37,10 @@ L'obiettivo è un mega menu accattivante, moderno e scalabile: tutto il menu si 
     QPC.interstellarMegaMenu({
       duration: 0.5,        // durata del cambio di forma, in secondi
       ease: 'power3.out',   // curva GSAP
-      closeDelay: 0.2       // attesa prima di chiudere quando il mouse esce, in secondi
+      closeDelay: 0.2,      // attesa prima di chiudere quando il mouse esce, in secondi
+      intro: true,          // all'avvio logo, voci e azioni entrano in serie (false = subito visibili)
+      introDelay: 0.6,      // attesa prima dell'intro, in secondi: prima entra lo sfondo
+      introStagger: 0.12    // distanza fra un elemento e il successivo, in secondi
     });
   });
 </script>
@@ -54,6 +58,9 @@ Ogni `__trigger` apre la `__view` con l'`id` scritto in `aria-controls`; ogni `_
 | `duration` | `0.5` | durata del cambio di forma, in secondi |
 | `ease` | `'power3.out'` | curva GSAP del cambio di forma |
 | `closeDelay` | `0.2` | attesa prima di chiudere quando il mouse esce, in secondi |
+| `intro` | `true` | all'avvio logo, voci e azioni entrano uno dopo l'altro, in dissolvenza; `false` li mostra subito |
+| `introDelay` | `0` | attesa prima dell'intro, in secondi (nella demo `0.6`, per far entrare prima lo sfondo) |
+| `introStagger` | `0.12` | distanza fra l'entrata di un elemento e quella del successivo, in secondi |
 
 Restituisce `{ open, close }`: `open('id')` apre una vista dal codice, `close()` chiude.
 
@@ -75,7 +82,10 @@ Restituisce `{ open, close }`: `open('id')` apre una vista dal codice, `close()`
 - **Anteprime.** Nella lista con anteprima l'immagine nuova entra in dissolvenza, con un leggero zoom all'indietro.
 - **Tastiera e lettori di schermo.** Le voci sono `button` con `aria-expanded` e `aria-controls`. Con Invio il pannello si apre e il focus entra nella prima voce; Esc chiude e riporta il focus sulla voce di partenza; il Tab che esce dalla nav chiude il pannello.
 - **Mobile.** Sotto i 720 px le voci in alto spariscono e il bottone Menu apre il pannello a tutta larghezza; la prima vista la costruisce il JS copiando le voci e la CTA, così il menu si scrive una volta sola.
-- **Movimento ridotto.** Con `prefers-reduced-motion` il pannello cambia forma e contenuto senza animazioni, e le costellazioni non si ridisegnano.
+- **Hamburger.** Il bottone Menu è un'icona a tre stanghette (il nome "Menu" resta per i lettori di schermo, in `aria-label`). Aprendo, le due esterne si chiudono al centro in 0,2 s e poi ruotano a X in 0,25 s, mentre la centrale sparisce; chiudendo, la X si riapre e poi le stanghette tornano al loro posto. È solo CSS: lo stato lo dà `aria-expanded`, che il JS aggiorna già, e le proprietà `translate` e `rotate` separate permettono di animarle in due tempi. Con movimento ridotto l'icona cambia senza transizione.
+- **Intro.** Gli elementi visibili entrano da sinistra a destra (logo, voci o su mobile il bottone Menu, azioni), ognuno in 0,9 s, scendendo di 12 px mentre appare, a `introStagger` secondi l'uno dall'altro. Ogni voce torna all'opacità che ha nel CSS (0,8), non a 1, e durante l'intro la sua `transition` è spenta, altrimenti rincorrerebbe GSAP; alla fine gli stili inline si tolgono. Finché il JS non monta il menu, il CSS tiene l'header nascosto con `visibility`, così non c'è un lampo del menu già pronto prima dell'intro. La regola vale solo con `@media (scripting: enabled)`: senza JavaScript il menu si vede subito.
+- **Lo sfondo della demo.** Non fa parte del menu: lo fa entrare `stage.js`, in 1,6 s con un leggero zoom all'indietro, dopo che la foto è stata decodificata (altrimenti comparirebbe a pezzi mentre si carica). Il menu lo segue grazie a `introDelay: 0.6`.
+- **Movimento ridotto.** Con `prefers-reduced-motion` niente intro: sfondo e menu si vedono subito. Il pannello cambia forma e contenuto senza animazioni, e le costellazioni non si ridisegnano.
 
 ## Le immagini
 
@@ -101,7 +111,8 @@ src/
   index.html       template unico della pagina: header con il menu, sfondo
   img/             le foto NASA in webp
   js/app.js        entry: API window.QPC + helper mos() + initCode()
-  js/modules/      interstellar-mega-menu.js (pannello, livelli, anteprime), info.js (icona info + modale con il link al repo)
+  js/modules/      interstellar-mega-menu.js (pannello, livelli, anteprime, intro), stage.js (lo sfondo della demo, in dissolvenza),
+                   info.js (icona info + modale con il link al repo)
   scss/style.scss  entry: @use di abstracts e components
   scss/abstracts/  _css-variables (colori della modale), _reset
   scss/components/ un parziale per blocco: _qpc-stage, _qpc-interstellar-mega-menu, _qpc-info

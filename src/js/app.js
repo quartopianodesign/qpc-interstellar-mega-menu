@@ -3,12 +3,13 @@
  */
 import { interstellarMegaMenu } from './modules/interstellar-mega-menu.js';
 import { initInfo } from './modules/info.js';
+import { initStage } from './modules/stage.js';
 
 /**
  * API pubblica
  *
  * @example
- * QPC.interstellarMegaMenu({ duration: 0.5, ease: 'power3.out', closeDelay: 0.2 });
+ * QPC.interstellarMegaMenu({ duration: 0.5, ease: 'power3.out', closeDelay: 0.2, intro: true, introDelay: 0.6, introStagger: 0.12 });
  */
 window.QPC = { interstellarMegaMenu };
 
@@ -58,5 +59,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  initCode([initInfo]);
+  initCode([initInfo, initStage]);
 });

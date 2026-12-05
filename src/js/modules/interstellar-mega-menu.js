@@ -1,22 +1,6 @@
 /**
  * QPC Interstellar Mega Menu — un mega menu che cambia forma invece di chiudersi.
  *
- * Markup atteso (tutto il menu sta nell'HTML, il JS non ha configurazione):
- *   <header class="qpc-interstellar-mega-menu">
- *     <nav class="qpc-interstellar-mega-menu__nav">
- *       <button class="qpc-interstellar-mega-menu__burger">Menu</button>
- *       <ul class="qpc-interstellar-mega-menu__list">
- *         <li><button class="qpc-interstellar-mega-menu__trigger" aria-controls="esplora">Esplora</button></li>
- *         <li><a class="qpc-interstellar-mega-menu__link" href="#">Chi siamo</a></li>
- *       </ul>
- *       <div class="qpc-interstellar-mega-menu__panel">
- *         <div class="qpc-interstellar-mega-menu__view" id="esplora">
- *           … <button class="qpc-interstellar-mega-menu__forward" aria-controls="pianeti">…</button>
- *         </div>
- *         <div class="qpc-interstellar-mega-menu__view" id="pianeti">…</div>
- *       </div>
- *     </nav>
- *   </header>
  *
  * Un solo pannello per tutte le voci: passando da una voce all'altra il pannello
  * prende le misure e la posizione del contenuto nuovo, e il contenuto entra dal
@@ -33,9 +17,15 @@ const B = 'qpc-interstellar-mega-menu';
  * @param {number} [opts.duration=0.5] - durata del cambio di forma, in secondi
  * @param {string} [opts.ease='power3.out'] - curva GSAP del cambio di forma
  * @param {number} [opts.closeDelay=0.2] - attesa prima di chiudere quando il mouse esce, in secondi
+ * @param {boolean} [opts.intro=true] - all'avvio logo, voci e azioni entrano uno dopo l'altro, in dissolvenza
+ * @param {number} [opts.introDelay=0] - attesa prima dell'intro, in secondi
+ * @param {number} [opts.introStagger=0.12] - distanza fra l'entrata di un elemento e il successivo, in secondi
  * @returns {{ open: Function, close: Function }|undefined} open(id) apre una vista, close() chiude
  */
-export function interstellarMegaMenu({ el, duration = 0.5, ease = 'power3.out', closeDelay = 0.2 } = {}) {
+export function interstellarMegaMenu({
+  el, duration = 0.5, ease = 'power3.out', closeDelay = 0.2,
+  intro = true, introDelay = 0, introStagger = 0.12,
+} = {}) {
   if (!el) mos(`.${B}`, m => { el ||= m; });
   if (!el) return;
 
@@ -310,6 +300,28 @@ export function interstellarMegaMenu({ el, duration = 0.5, ease = 'power3.out', 
   // desktop a mobile (o al contrario) si chiude, perché cambia il modo di aprirlo
   addEventListener('resize', () => { if (current) gsap.set(panel, place(current)); });
   mobile.addEventListener('change', close);
+
+  // --- intro ---
+
+  // gli elementi visibili, da sinistra a destra: logo, voci (su mobile il bottone
+  // Menu), azioni. Il CSS li tiene nascosti con visibility, quindi hanno già misure:
+  // display: none no (le voci su mobile, il bottone Menu su desktop), e restano fuori
+  if (intro && !rm.matches) {
+    const targets = [];
+    mos(`.${B}__logo, .${B}__burger, .${B}__list > li, .${B}__actions > *`, x => {
+      if (x.getClientRects().length) targets.push(x);
+    }, el);
+    // ognuno torna all'opacità che ha nel CSS (le voci .8), non a 1; e la transition
+    // del CSS si spegne durante l'intro, altrimenti rincorrerebbe GSAP
+    const alpha = targets.map(x => +getComputedStyle(x).opacity);
+    gsap.set(targets, { transition: 'none' });
+    gsap.fromTo(targets, { autoAlpha: 0, y: -12 }, {
+      autoAlpha: i => alpha[i], y: 0, duration: .9, ease, delay: introDelay, stagger: introStagger, clearProps: 'all',
+    });
+  }
+  // fino a qui il CSS tiene l'header nascosto, così l'intro parte dal vuoto senza lampi.
+  // Con movimento ridotto, o intro: false, si mostra subito com'è
+  el.classList.add('is-ready');
 
   return { open: id => open(id), close };
 }
