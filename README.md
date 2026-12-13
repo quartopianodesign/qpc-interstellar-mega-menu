@@ -3,6 +3,8 @@
 Un mega menu a più livelli che non si chiude mai per riaprirsi: passando da una voce all'altra c'è un solo pannello, che cambia forma e posizione fino a prendere le misure del contenuto nuovo. Le transizioni sono di GSAP; il tema è lo spazio, con foto NASA e costellazioni disegnate dalle posizioni reali delle stelle.
 L'obiettivo è un mega menu accattivante, moderno e scalabile: tutto il menu si scrive nell'HTML, il JS non ha configurazione, e i livelli possono scendere quanto si vuole.
 
+**Demo su CodePen:** https://codepen.io/qpcmos/pen/MYmxgOM
+
 - **Un pannello, tante forme**: larghezza, altezza e posizione si animano dal contenuto vecchio a quello nuovo, che entra dal lato da cui arriva il mouse
 - **Più livelli**: una voce può aprire un livello sotto (qui Esplora → Sistema solare → Lune di Giove), con "Indietro" aggiunto dal JS
 - **Tre tipi di contenuto**: lista con anteprima che cambia all'hover, card con immagine, lista semplice
